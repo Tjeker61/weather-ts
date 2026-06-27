@@ -11,7 +11,6 @@ export const weatherSlice = createSlice({
     extraReducers: builder => {
         builder
             .addCase(fetchWeather.fulfilled, (_state, action) => action.payload)
-
     }
 })
 
