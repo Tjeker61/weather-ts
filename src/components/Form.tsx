@@ -1,15 +1,15 @@
 import type {SubmitEvent} from "react";
+import {useAppDispatch} from "../app/hooks.ts";
+import {fetchWeather} from "../features/api/weatherApi.ts";
 
-interface FormProps {
-    getWeather: (city: string) => void
-}
 
-const Form = ({getWeather}: FormProps) => {
+const Form = () => {
+    const dispatch = useAppDispatch()
 
     const handleClickSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         const city = e.currentTarget.city.value.trim()
-        getWeather(city)
+        dispatch(fetchWeather(city))
 
     }
 

@@ -1,11 +1,9 @@
-import type {WeatherInfo} from "../utils/types";
+import {useAppSelector} from "../app/hooks.ts";
 
-interface WeatherProps {
-    message: string,
-    weather: WeatherInfo
-}
+const Weather = () => {
+    const weather = useAppSelector(state => state.weatherInfo)
+    const message = useAppSelector(state => state.message)
 
-const Weather = ({weather, message}: WeatherProps) => {
     if (message) {
         return (
             <div className={'infoWeath'}>
