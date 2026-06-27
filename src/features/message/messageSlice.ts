@@ -10,7 +10,7 @@ export const messageSlice = createSlice({
     extraReducers: builder => {
      builder
          .addCase(fetchWeather.fulfilled, () => '')
-         .addCase(fetchWeather.rejected, () => 'Enter correct city name')
+         .addCase(fetchWeather.rejected, (_state, action) => action.payload)
          .addCase(fetchWeather.pending, () => 'Loading...')
     }
 })
