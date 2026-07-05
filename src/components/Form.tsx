@@ -1,6 +1,6 @@
 import type {SubmitEvent} from "react";
 import {useAppDispatch} from "../app/hooks.ts";
-import {fetchWeather} from "../features/api/weatherApi.ts";
+import {putCity} from "../features/city/citySlice.ts";
 
 
 const Form = () => {
@@ -9,7 +9,7 @@ const Form = () => {
     const handleClickSubmit = (e: SubmitEvent<HTMLFormElement>) => {
         e.preventDefault();
         const city = e.currentTarget.city.value.trim()
-        dispatch(fetchWeather(city))
+        dispatch(putCity(city))
 
     }
 
